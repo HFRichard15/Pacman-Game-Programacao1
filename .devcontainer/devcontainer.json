@@ -1,4 +1,19 @@
 {
     "name": "pygame Desktop",
-    "image": "mcr"
+    "image": "mcr.microsoft.com/devcontainers/python:3.11",
+    "features": {
+        "ghcr.io/devcontainers/features/desktop-lite:1": {}
+    },
+    "forwardPorts": [6080],
+    "portsAttributes": {
+        "6080": {
+            "label": "Tela Virtual (noVNC)",
+            "onAutoForward": "notify"
+        }
+    },
+    "remoteEnv": {
+        "DISPLAY": ":1",
+        "SDL_AUDIODRIVER": "dummy"
+    },
+    "postCreateCommand": "pip install --upgrade pip && pip install pygame"
 }
